@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The prime two is excluded by the missing predecessor. Three is prime but fails the strict comparison.",
+      "clause": "prime",
+      "conclusion": "Every selected output belongs to the increasing enumeration of qualifying primes, with no composite values.",
+      "definitions": "Natural primality is the library predicate used consistently in the prime count and the selection.",
+      "dependencies": "Mathlib natural primality and inclusive prime counting provide the basic objects of this clause.",
+      "hypotheses": "A positive prime below the current one is required separately. No previous prime exists at the first prime two.",
+      "nonvacuity": "The prime nineteen with preceding prime seventeen and index eight satisfies the exact arithmetic inequality.",
+      "quantifiers": "The predicate requires each selected integer to be a prime. The quantified set consists of all such selected integers.",
+      "scope_and_credit": "Source line five begins with primes satisfying the test and sets the intended domain of selection.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At prime two the predecessor clause fails. For prime three the predecessor is the prime two.",
+      "clause": "previous",
+      "conclusion": "The predecessor is exactly the preceding term in the increasing sequence of primes used by the source.",
+      "definitions": "The proposed earlier prime is required to be prime and strictly smaller than the current prime.",
+      "dependencies": "Natural order, prime membership and the no-intermediate-prime clause implement the previous-prime definition.",
+      "hypotheses": "Witnesses exist from prime three onward. Excluding all intervening primes identifies the unique predecessor.",
+      "nonvacuity": "At the source's first qualifying prime nineteen the predecessor witness is seventeen.",
+      "quantifiers": "For each positive qualifying prime the definition requires a witness for a strictly smaller prime.",
+      "scope_and_credit": "The source's previous-prime function is the one mentioned in line five and the example at line eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Between seventeen and nineteen only eighteen occurs, and it is composite.",
+      "clause": "adjacent",
+      "conclusion": "Of all earlier primes, only the greatest one witnesses the previous-prime slot.",
+      "definitions": "The universal intermediate test says there is no prime between the proposed witnesses.",
+      "dependencies": "Natural primality and order identify successive primes without any default when no earlier prime exists.",
+      "hypotheses": "Both bounds are strict, because the endpoints themselves are required to be prime.",
+      "nonvacuity": "The pair thirteen and nineteen fails this condition because seventeen lies strictly between the endpoints.",
+      "quantifiers": "Every natural integer strictly between the two primes is required to fail primality.",
+      "scope_and_credit": "The previous-prime expression in line five entails adjacency, as illustrated explicitly at nineteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At three the comparison is an equality, so it fails. At nineteen sixteen is strictly less than seventeen.",
+      "clause": "strict",
+      "conclusion": "The Lean proof checks equivalence in both directions between the original rational and the integer comparison.",
+      "definitions": "It compares the inclusive count times the gap with the previous prime after clearing the positive denominators.",
+      "dependencies": "Cast compatibility, positive multiplication and natural subtraction justify the exact cross-multiplication.",
+      "hypotheses": "Both denominators are positive. The order of the two primes allows safe natural subtraction for the gap.",
+      "nonvacuity": "The paired example and boundary case independently check the direction and strictness of the formula.",
+      "quantifiers": "For each candidate and its predecessor the numerical test is a strict inequality, with no equality case included.",
+      "scope_and_credit": "Line five supplies the strict ratio, cross-checked using the source example and the pinned predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any default value from an out-of-range finite enumeration is ruled out by the explicit infinite-set condition.",
+      "clause": "infinite",
+      "conclusion": "Each positive index then has a selected prime, so the limiting ratio uses genuine entries throughout the tail.",
+      "definitions": "Infinitude of the selected set is stated explicitly as the domain condition of the limit.",
+      "dependencies": "Mathlib's infinite-set enumeration property links the set condition to actual selected values.",
+      "hypotheses": "A finite enumeration cannot supply the sequence at every sufficiently large index in the source's sense.",
+      "nonvacuity": "The finite table supplies many actual entries. The separate positive-proportion theorem uses a smaller gap threshold to guarantee infinitely many.",
+      "quantifiers": "The proposition requires that qualifying primes form an infinite set before using arbitrarily large list indices.",
+      "scope_and_credit": "The limit in line seven treats the sequence as unbounded in index, so the Lean target makes that premise explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first source index uses internal index zero. Any duplicate value at source zero does not affect the limit.",
+      "clause": "ordered",
+      "conclusion": "At the term with a given index, the inclusive number of selected primes equals that index. Lean independently checks this correspondence.",
+      "definitions": "The natural enumeration is zero-based, so the Lean expression uses one less than each positive source index.",
+      "dependencies": "The infinite-set facts for natural enumeration and counting supply both the order and the inclusive ordinal.",
+      "hypotheses": "The infinite-set clause ensures the internal enumeration is defined at every requested index.",
+      "nonvacuity": "The first included prime from the independent scan is nineteen and corresponds to source index one.",
+      "quantifiers": "A source index ranges over positive naturals and identifies a single qualifying prime in increasing order.",
+      "scope_and_credit": "Line five determines the selected terms, while the offset in line fifteen begins their enumeration at one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first term the ratio is one eighth. At the end of the table it is ten thousand over seventeen thousand eight hundred thirty-nine.",
+      "clause": "ratio",
+      "conclusion": "This is the fraction of primes at or below that selected prime that qualify, by the checked count-at-index identity.",
+      "definitions": "The ratio is evaluated over the reals, taking the natural index and count as real numbers.",
+      "dependencies": "Natural enumeration, the inclusive prime count and exact real coercions yield the intended ratio.",
+      "hypotheses": "The selected prime is positive and prime, so its inclusive prime count is nonzero.",
+      "nonvacuity": "The pinned count and exact selected-prime list supply actual positive denominators at every checked point.",
+      "quantifiers": "For each positive index the numerator is that index, and the denominator is the count at its corresponding selected prime.",
+      "scope_and_credit": "Line seven gives precisely this numerator and denominator, with the denominator interpreted as A000720.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial index zero and any finite list segment do not affect convergence. Finite data cannot decide convergence.",
+      "clause": "limit",
+      "conclusion": "The target asks for an unconditional limit of this specific sequence of ratios, which may be proved or disproved.",
+      "definitions": "Filter convergence at the top of the natural order to a real neighborhood is ordinary sequence convergence.",
+      "dependencies": "The top filter on naturals and the real neighborhood filter express the ordinary limiting statement.",
+      "hypotheses": "An infinite ordered selected set supplies a genuine term and positive denominator at arbitrarily large indices.",
+      "nonvacuity": "The exact target elaborates with the real topology. The numerical checks are observations over a fixed finite range.",
+      "quantifiers": "The natural index tends to infinity. The assertion is convergence over all sufficiently large indices.",
+      "scope_and_credit": "The source's limit notation in line seven asks for exactly this convergence, regardless of conditional rival models.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The earlier revision's exponential of negative one half is a different historical conjectured value. The current clause fixes three fifths.",
+      "clause": "value",
+      "conclusion": "Any actual limit different from three fifths would refute the conjunction, while the stated value would settle it.",
+      "definitions": "The constant is real division of three by five, the exact rational value displayed by Rocchelli.",
+      "dependencies": "Real arithmetic and ordinary convergence give the number its exact stated meaning.",
+      "hypotheses": "The target assumes no distribution law, and neither a logarithmic estimate nor a finite sample is treated as an assumption.",
+      "nonvacuity": "The independent tail ratios and the conditional exponential prediction are kept separate from the exact requested value.",
+      "quantifiers": "The proposed limiting real number is fixed to three fifths, with no unknown parameter.",
+      "scope_and_credit": "The dated author edit in revision 33 replaces the earlier value with three fifths, as currently written in line seven.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bd34143612a3ec7739813175ceb4560355b0b593a63fd24229ce835ee7fb7d28",
+  "repository": "lean4human/L4H-20261226-124753-B732-RocchelliPreviousPrimeGapDensity",
+  "reviewer_operation": "site-review-Ft64jHL_uvp3iszpmQ2dTu2k4SFGCjIZ4sbKwJB6eHI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The nine checks cover eligible primes, their exact predecessors, adjacency and the strict test, followed by explicit infinitude, enumeration from the first qualifying term, the ratio between the two inclusive counts, convergence and the value three fifths. The independent cross-multiplication fixes the inequality direction and strict boundary. The exact count-at-index identity confirms the numerator. The quantifier on all sufficiently large indices and the real constant reproduce the source conjecture. Neither finite runs nor the conditional competing prediction has been substituted for it.",
+  "source_digest": "d35f950433a3221f36cafe7438cbd80ef21660f6cb2e8c041ae5875d21855546",
+  "target_id": "proposition"
+}
