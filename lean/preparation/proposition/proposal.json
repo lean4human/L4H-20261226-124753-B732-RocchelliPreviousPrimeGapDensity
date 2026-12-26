@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Primes p",
+      "id": "prime",
+      "lean_fragment": "p.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "prevprime(p)",
+      "id": "previous",
+      "lean_fragment": "q.Prime ∧ q < p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "prevprime(p)",
+      "id": "adjacent",
+      "lean_fragment": "∀ r : ℕ, q < r → r < p → ¬ r.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p/prevprime(p) < 1 + (1/PrimePi(p))",
+      "id": "strict",
+      "lean_fragment": "Nat.primeCounting p * (p - q) < q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Limit_{n->oo}",
+      "id": "infinite",
+      "lean_fragment": "Set.Infinite {p : ℕ | rocPrecedingGap p}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)",
+      "id": "ordered",
+      "lean_fragment": "Nat.nth rocPrecedingGap (n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n / PrimePi(a(n))",
+      "id": "ratio",
+      "lean_fragment": "(n : ℝ) / (Nat.primeCounting (rocGapPrime n) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Limit_{n->oo}",
+      "id": "limit",
+      "lean_fragment": "Filter.Tendsto",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3/5",
+      "id": "value",
+      "lean_fragment": "Filter.atTop (nhds (3 / 5 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-eddcaef9db67b4971f5567855f27ddc159390b9b",
+  "reading": {
+    "en": {
+      "contribution": "The threshold is the previous prime divided by the index of the current prime. It is asymptotic to the logarithm of the previous prime. The usual exponential gap law would predict one minus the reciprocal of Euler’s number, about 0.6321. Can the proposed value of 0.6 be proved or ruled out unconditionally?",
+      "credit": "Alain Rocchelli proposed three fifths in March 2025. Alois P. Heinz supplied the table. The conjectured value differs from the prediction of about 0.6321 under a uniform Hardy–Littlewood hypothesis. See Goldston, Pintz and Yıldırım and the conditional result of Freiberg. The separate definitions of the preceding prime, the selection rule and the enumeration in Open Math Agents are by max-otc.",
+      "motivation": "The gap from two to three gives equality and fails. The gap from seventeen to nineteen passes. By the ten thousandth success, the fraction is about 0.5606. What happens in the limit?",
+      "statement": "Are infinitely many primes selected, with the limiting proportion\n\n$$\\lim_{n\\to\\infty}\\frac{n}{\\pi(a(n))}=\\frac35\\,?$$",
+      "title": "Does the proportion of primes passing Rocchelli’s preceding gap test tend to three fifths"
+    },
+    "zh": {
+      "contribution": "门槛是前一个素数除以当前素数的序号，渐近等于前一个素数的自然对数。通常的指数分布模型预测比例约为 0.6321。能否无条件地证明或否定原文提出的 0.6？",
+      "credit": "Alain Rocchelli 于 2025 年 3 月提出五分之三这个数值。Alois P. Heinz 提供了附表。在一致形式的 Hardy–Littlewood 假设下，预测值约为 0.6321，与原猜想有别。参见 Goldston、Pintz 和 Yıldırım 的文章及 Freiberg 的条件性结果。Open Math Agents 中前一素数、筛选条件和按序枚举的定义由 max-otc 写出。",
+      "motivation": "从二到三的间距恰好等于门槛，三未入选。从十七到十九的间距小于门槛，十九入选。入选的素数达到一万个时，比例约为 0.5606。这个比例最终会趋于多少？",
+      "statement": "入选的素数是否有无穷多个，并且在全部素数中所占的比例满足\n\n$$\\lim_{n\\to\\infty}\\frac{n}{\\pi(a(n))}=\\frac35\\,?$$",
+      "title": "与前一个素数的间距满足 Rocchelli 条件的素数比例是否趋于五分之三"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-124753-B732-RocchelliPreviousPrimeGapDensity",
+  "review_scope": {
+    "boundary_cases": "The prime two has no predecessor and is excluded. Three gives equality and is excluded. Index one is the first selected prime. The value at zero is irrelevant to a limit at infinity. Infinitely many selections are explicit so the limit cannot use a missing term.",
+    "correspondence": {
+      "conclusion": "The selected primes are infinite and the ratio of the selection index to the prime index tends to three fifths.",
+      "correspondence": "The predecessor is characterized by primality and absence of an intermediate prime. Multiplication by the positive predecessor and prime count gives the exact integer test. The first selected prime has enumeration index zero. At the nth selected prime exactly n primes have passed, while the inclusive prime count is the total number seen. A limit of the infinite sequence requires selections at arbitrarily high indices. The target includes this condition explicitly. No heuristic replacement of the cutoff or the conjectured value is made.",
+      "definitions": "Increasing primes, inclusive prime counts, positive term indices and a real limit at infinity.",
+      "hypotheses": "Let $p_1=2,p_2=3,\\ldots$ be the primes in increasing order and let $\\pi(x)$ count the primes at most $x$. For $k\\ge2$, put $p=p_k$ and $q=p_{k-1}$. Select $p$ exactly when\n\n$$\\frac{p}{q}<1+\\frac{1}{\\pi(p)},\\qquad\\text{equivalently}\\qquad k(p-q)<q.$$\n\nList the selected primes in increasing order as $a(1),a(2),\\ldots$ for as long as they exist.",
+      "reviewer": "site-review-Ft64jHL_uvp3iszpmQ2dTu2k4SFGCjIZ4sbKwJB6eHI",
+      "scope": "The prime two has no predecessor and is excluded. Three gives equality and is excluded. Index one is the first selected prime. The value at zero is irrelevant to a limit at infinity. Infinitely many selections are explicit so the limit cannot use a missing term.",
+      "source_statement": "Are infinitely many primes selected, with the limiting proportion\n\n$$\\lim_{n\\to\\infty}\\frac{n}{\\pi(a(n))}=\\frac35\\,?$$"
+    },
+    "dependencies": "Natural primality, inclusive prime counting, increasing enumeration and convergence in the reals.",
+    "domains": "Increasing primes, inclusive prime counts, positive term indices and a real limit at infinity.",
+    "nonvacuity": "The prime nineteen passes with predecessor seventeen and index eight. The established positive proportion result covers small gaps. No distribution law is an assumption of the target.",
+    "preparer": "site-publication-eddcaef9db67b4971f5567855f27ddc159390b9b",
+    "reviewer": "site-review-Ft64jHL_uvp3iszpmQ2dTu2k4SFGCjIZ4sbKwJB6eHI",
+    "source_sha256": "d35f950433a3221f36cafe7438cbd80ef21660f6cb2e8c041ae5875d21855546",
+    "target_digest": "059453b32f427d323b09cbde309a261ef80a225857a0003eb9ce00cd5de00caa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alain Rocchelli"
+    ],
+    "locator": "Alain Rocchelli, OEIS A381458, revision fifty-seven, lines five through seven, the defining inequality and the proposed limit.",
+    "path": "README.md",
+    "prior_credit": "Alain Rocchelli proposed three fifths in March 2025. Alois P. Heinz supplied the table. The conjectured value differs from the prediction of about 0.6321 under a uniform Hardy–Littlewood hypothesis. See Goldston, Pintz and Yıldırım and the conditional result of Freiberg. The separate definitions of the preceding prime, the selection rule and the enumeration in Open Math Agents are by max-otc.",
+    "revision": "eddcaef9db67b4971f5567855f27ddc159390b9b",
+    "sha256": "d35f950433a3221f36cafe7438cbd80ef21660f6cb2e8c041ae5875d21855546"
+  },
+  "source_digest": "d35f950433a3221f36cafe7438cbd80ef21660f6cb2e8c041ae5875d21855546",
+  "sources": {
+    "README.md": {
+      "sha256": "d35f950433a3221f36cafe7438cbd80ef21660f6cb2e8c041ae5875d21855546"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Topology.Instances.Real.Lemmas\nimport Mathlib.Data.Nat.Nth\nimport Mathlib.NumberTheory.PrimeCounting\n\ndef rocPrecedingGap (p : ℕ) : Prop :=\n  p.Prime ∧ ∃ q : ℕ, q.Prime ∧ q < p ∧\n    (∀ r : ℕ, q < r → r < p → ¬ r.Prime) ∧\n    Nat.primeCounting p * (p - q) < q\n\nnoncomputable def rocGapPrime (n : ℕ) : ℕ :=\n  Nat.nth rocPrecedingGap (n - 1)\n\ndef wishpool_target_prop : Prop :=\n  Set.Infinite {p : ℕ | rocPrecedingGap p} ∧\n  Filter.Tendsto\n    (fun n : ℕ => (n : ℝ) / (Nat.primeCounting (rocGapPrime n) : ℝ))\n    Filter.atTop (nhds (3 / 5 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "059453b32f427d323b09cbde309a261ef80a225857a0003eb9ce00cd5de00caa"
+  },
+  "target_id": "proposition"
+}

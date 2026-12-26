@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "059453b32f427d323b09cbde309a261ef80a225857a0003eb9ce00cd5de00caa",
-      "source": {
-        "revision": "eddcaef9db67b4971f5567855f27ddc159390b9b",
-        "path": "README.md",
-        "sha256": "d35f950433a3221f36cafe7438cbd80ef21660f6cb2e8c041ae5875d21855546",
-        "authors": [
-          "Alain Rocchelli"
-        ],
-        "locator": "Alain Rocchelli, OEIS A381458, revision fifty-seven, lines five through seven, the defining inequality and the proposed limit.",
-        "prior_credit": "Alain Rocchelli proposed three fifths in March 2025. Alois P. Heinz supplied the table. The conjectured value differs from the prediction of about 0.6321 under a uniform Hardy–Littlewood hypothesis. See Goldston, Pintz and Yıldırım and the conditional result of Freiberg. The separate definitions of the preceding prime, the selection rule and the enumeration in Open Math Agents are by max-otc."
-      },
       "reading": {
         "en": {
           "statement": "Are infinitely many primes selected, with the limiting proportion\n\n$$\\lim_{n\\to\\infty}\\frac{n}{\\pi(a(n))}=\\frac35\\,?$$",
@@ -35,7 +23,43 @@
           "title": "与前一个素数的间距满足 Rocchelli 条件的素数比例是否趋于五分之三",
           "value": "门槛是前一个素数除以当前素数的序号，渐近等于前一个素数的自然对数。通常的指数分布模型预测比例约为 0.6321。能否无条件地证明或否定原文提出的 0.6？"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The prime two has no predecessor and is excluded. Three gives equality and is excluded. Index one is the first selected prime. The value at zero is irrelevant to a limit at infinity. Infinitely many selections are explicit so the limit cannot use a missing term.",
+        "correspondence": {
+          "conclusion": "The selected primes are infinite and the ratio of the selection index to the prime index tends to three fifths.",
+          "correspondence": "The predecessor is characterized by primality and absence of an intermediate prime. Multiplication by the positive predecessor and prime count gives the exact integer test. The first selected prime has enumeration index zero. At the nth selected prime exactly n primes have passed, while the inclusive prime count is the total number seen. A limit of the infinite sequence requires selections at arbitrarily high indices. The target includes this condition explicitly. No heuristic replacement of the cutoff or the conjectured value is made.",
+          "definitions": "Increasing primes, inclusive prime counts, positive term indices and a real limit at infinity.",
+          "hypotheses": "Let $p_1=2,p_2=3,\\ldots$ be the primes in increasing order and let $\\pi(x)$ count the primes at most $x$. For $k\\ge2$, put $p=p_k$ and $q=p_{k-1}$. Select $p$ exactly when\n\n$$\\frac{p}{q}<1+\\frac{1}{\\pi(p)},\\qquad\\text{equivalently}\\qquad k(p-q)<q.$$\n\nList the selected primes in increasing order as $a(1),a(2),\\ldots$ for as long as they exist.",
+          "reviewer": "site-review-Ft64jHL_uvp3iszpmQ2dTu2k4SFGCjIZ4sbKwJB6eHI",
+          "scope": "The prime two has no predecessor and is excluded. Three gives equality and is excluded. Index one is the first selected prime. The value at zero is irrelevant to a limit at infinity. Infinitely many selections are explicit so the limit cannot use a missing term.",
+          "source_statement": "Are infinitely many primes selected, with the limiting proportion\n\n$$\\lim_{n\\to\\infty}\\frac{n}{\\pi(a(n))}=\\frac35\\,?$$"
+        },
+        "dependencies": "Natural primality, inclusive prime counting, increasing enumeration and convergence in the reals.",
+        "domains": "Increasing primes, inclusive prime counts, positive term indices and a real limit at infinity.",
+        "evidence": {
+          "audit_sha256": "02f9904ed07e73750c4207ff14657e12a84e5fd9a3a62f3ebc2c5389b7c1532b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bd34143612a3ec7739813175ceb4560355b0b593a63fd24229ce835ee7fb7d28"
+        },
+        "nonvacuity": "The prime nineteen passes with predecessor seventeen and index eight. The established positive proportion result covers small gaps. No distribution law is an assumption of the target.",
+        "preparer": "site-publication-eddcaef9db67b4971f5567855f27ddc159390b9b",
+        "reviewer": "site-review-Ft64jHL_uvp3iszpmQ2dTu2k4SFGCjIZ4sbKwJB6eHI",
+        "source_sha256": "d35f950433a3221f36cafe7438cbd80ef21660f6cb2e8c041ae5875d21855546",
+        "target_digest": "059453b32f427d323b09cbde309a261ef80a225857a0003eb9ce00cd5de00caa"
+      },
+      "source": {
+        "authors": [
+          "Alain Rocchelli"
+        ],
+        "locator": "Alain Rocchelli, OEIS A381458, revision fifty-seven, lines five through seven, the defining inequality and the proposed limit.",
+        "path": "README.md",
+        "prior_credit": "Alain Rocchelli proposed three fifths in March 2025. Alois P. Heinz supplied the table. The conjectured value differs from the prediction of about 0.6321 under a uniform Hardy–Littlewood hypothesis. See Goldston, Pintz and Yıldırım and the conditional result of Freiberg. The separate definitions of the preceding prime, the selection rule and the enumeration in Open Math Agents are by max-otc.",
+        "revision": "eddcaef9db67b4971f5567855f27ddc159390b9b",
+        "sha256": "d35f950433a3221f36cafe7438cbd80ef21660f6cb2e8c041ae5875d21855546"
+      },
+      "state": "ready",
+      "target_digest": "059453b32f427d323b09cbde309a261ef80a225857a0003eb9ce00cd5de00caa"
     }
   }
 }
