@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261226-124753-B732-RocchelliPreviousPrimeGapDensity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "059453b32f427d323b09cbde309a261ef80a225857a0003eb9ce00cd5de00caa",
+      "source": {
+        "revision": "eddcaef9db67b4971f5567855f27ddc159390b9b",
+        "path": "README.md",
+        "sha256": "d35f950433a3221f36cafe7438cbd80ef21660f6cb2e8c041ae5875d21855546",
+        "authors": [
+          "Alain Rocchelli"
+        ],
+        "locator": "Alain Rocchelli, OEIS A381458, revision fifty-seven, lines five through seven, the defining inequality and the proposed limit.",
+        "prior_credit": "Alain Rocchelli proposed three fifths in March 2025. Alois P. Heinz supplied the table. The conjectured value differs from the prediction of about 0.6321 under a uniform Hardy–Littlewood hypothesis. See Goldston, Pintz and Yıldırım and the conditional result of Freiberg. The separate definitions of the preceding prime, the selection rule and the enumeration in Open Math Agents are by max-otc."
+      },
+      "reading": {
+        "en": {
+          "statement": "Are infinitely many primes selected, with the limiting proportion\n\n$$\\lim_{n\\to\\infty}\\frac{n}{\\pi(a(n))}=\\frac35\\,?$$",
+          "title": "Does the proportion of primes passing Rocchelli’s preceding gap test tend to three fifths",
+          "value": "The threshold is the previous prime divided by the index of the current prime. It is asymptotic to the logarithm of the previous prime. The usual exponential gap law would predict one minus the reciprocal of Euler’s number, about 0.6321. Can the proposed value of 0.6 be proved or ruled out unconditionally?"
+        },
+        "zh": {
+          "statement": "入选的素数是否有无穷多个，并且在全部素数中所占的比例满足\n\n$$\\lim_{n\\to\\infty}\\frac{n}{\\pi(a(n))}=\\frac35\\,?$$",
+          "title": "与前一个素数的间距满足 Rocchelli 条件的素数比例是否趋于五分之三",
+          "value": "门槛是前一个素数除以当前素数的序号，渐近等于前一个素数的自然对数。通常的指数分布模型预测比例约为 0.6321。能否无条件地证明或否定原文提出的 0.6？"
+        }
+      }
+    }
+  }
 }
